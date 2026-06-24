@@ -32,13 +32,23 @@ static int cat_stream(FILE *stream) {
  * */
 static int cat_file(const char *filename) {
   FILE *file = fopen(filename, "r");
-
   int result = 0;
 
+  if (file == NULL) {
+    perror("Error while opening file\n");
+    return -1;
+  }
+
+  result = cat_stream(file);
+
+  fclose(file);
   return result;
 }
-
-static int cat_stdin(void) { return 0; }
+/*
+ * @brief - Читает из STDIN и выводит в stdout
+ * @return 0 - успех, -1 - ошибка
+ * */
+static int cat_stdin(void) { return cat_stream(stdin); }
 
 int main(int argc, char *argv[]) {
   int result = 0;
