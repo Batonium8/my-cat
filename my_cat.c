@@ -50,8 +50,22 @@ static int cat_file(const char *filename) {
  * */
 static int cat_stdin(void) { return cat_stream(stdin); }
 
+/*
+ * @brief Если нет аргументов то пишем в STDIN и выводим в STDOUT
+ * Иначе читаем из файлов
+ * */
 int main(int argc, char *argv[]) {
   int result = 0;
+  if (argc < 2) {
+    return cat_stdin();
+  }
 
-  return 0;
+  for (int i = 1; i < argc; i++) {
+    if (cat_file(argv[i]) == -1) {
+      result = -1;
+      continue;
+    }
+  }
+
+  return result;
 }
